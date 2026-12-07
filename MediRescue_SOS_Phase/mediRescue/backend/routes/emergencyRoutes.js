@@ -1,0 +1,12 @@
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const { protect, authorize } = require('../middleware/auth');
+const { createEmergency, getMyEmergencies, getAllEmergencies, updateEmergencyStatus } = require('../controllers/emergencyController');
+const router = express.Router();
+const sosLimiter = rateLimit({ windowMs: 10 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false, message: { success: false, message: 'Too many SOS attempts. If this is a real emergency, call 112 now.' } });
+router.use(protect);
+router.post('/', authorize('patient'), sosLimiter, createEmergency);
+router.get('/my', authorize('patient'), getMyEmergencies);
+router.get('/', authorize('admin', 'dispatcher'), getAllEmergencies);
+router.patch('/:id/status', authorize('admin', 'dispatcher'), updateEmergencyStatus);
+module.exports = router;

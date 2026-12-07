@@ -1,0 +1,250 @@
+/* MAIN SECTION */
+.mr-nearby-section {
+  width: 100%;
+  margin-top: 25px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5eaf0;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(20, 45, 70, 0.04);
+}
+
+/* HEADING */
+.mr-nearby-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.mr-nearby-kicker {
+  color: #0878e8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.mr-nearby-heading h2 {
+  margin: 7px 0;
+  color: #18344d;
+  font-size: 25px;
+}
+
+.mr-nearby-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.mr-nearby-count {
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: #e8f8ef;
+  color: #16834a;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* MAP */
+.mr-nearby-map {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #dce5ed;
+}
+
+.mr-leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* MAP MARKERS */
+.mr-patient-marker,
+.mr-ambulance-marker {
+  background: transparent;
+  border: none;
+  font-size: 27px;
+}
+
+/* AMBULANCE LIST */
+.mr-nearby-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+
+.mr-nearby-list-heading h3 {
+  margin: 0;
+  color: #18344d;
+  font-size: 19px;
+}
+
+.mr-nearby-list-heading span {
+  color: #718096;
+  font-size: 12px;
+}
+
+/* AMBULANCE CARD */
+.mr-ambulance-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mr-ambulance-card {
+  padding: 19px;
+  border: 1px solid #e2eaf1;
+  border-radius: 14px;
+  background: #fbfdff;
+}
+
+.mr-ambulance-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.mr-ambulance-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eaf4ff;
+  font-size: 25px;
+}
+
+.mr-ambulance-card-top h3 {
+  margin: 0 0 5px;
+  color: #18344d;
+  font-size: 15px;
+}
+
+.mr-ambulance-card-top p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.mr-ambulance-distance {
+  margin-left: auto;
+  color: #0878e8;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* DETAILS */
+.mr-ambulance-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 0;
+}
+
+.mr-ambulance-details span {
+  color: #8290a0;
+  font-size: 12px;
+}
+
+.mr-ambulance-details strong {
+  color: #263e54;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* EQUIPMENT */
+.mr-ambulance-equipment {
+  padding-top: 13px;
+  border-top: 1px solid #e8edf2;
+}
+
+.mr-ambulance-equipment strong {
+  color: #18344d;
+  font-size: 13px;
+}
+
+.mr-ambulance-equipment p {
+  margin: 7px 0 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* STATES */
+.mr-nearby-loading,
+.mr-nearby-empty,
+.mr-nearby-error {
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.mr-nearby-loading {
+  background: #edf6ff;
+  color: #0878e8;
+}
+
+.mr-nearby-empty {
+  background: #f5f8fb;
+  color: #718096;
+  text-align: center;
+}
+
+.mr-nearby-error {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+/* UPDATE TIME */
+.mr-nearby-updated {
+  margin: 18px 0 0;
+  color: #8996a5;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .mr-nearby-section {
+    padding: 18px;
+  }
+
+  .mr-ambulance-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-nearby-map {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mr-nearby-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mr-nearby-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mr-ambulance-card-top {
+    flex-wrap: wrap;
+  }
+
+  .mr-ambulance-distance {
+    margin-left: 57px;
+  }
+}

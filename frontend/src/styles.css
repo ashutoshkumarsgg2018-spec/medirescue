@@ -35,3 +35,144 @@ dl { display: grid; grid-template-columns: 130px 1fr; gap: 12px; margin-bottom: 
 dt { color: #647987; } dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
 .center-screen { min-height: 100vh; display: grid; place-items: center; color: #526c7b; }
 @media (max-width: 520px) { .auth-card { padding: 26px 21px; } dl { grid-template-columns: 1fr; gap: 5px; } dd { margin-bottom: 10px; } }
+/* Homepage header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.platform-tag {
+  color: #07829b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Hero section */
+.home-hero {
+  max-width: 760px;
+  margin: 55px 0 35px;
+}
+
+.home-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin: 14px 0;
+}
+
+/* Portal selection */
+.portal-section {
+  margin: 10px 0 40px;
+}
+
+.portal-section > h2 {
+  color: #103d59;
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.portal-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #dce8ed;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #123b5d0b;
+}
+
+.portal-card h3 {
+  color: #103d59;
+  font-size: 1.4rem;
+  margin: 14px 0 10px;
+}
+
+.portal-card p {
+  color: #647987;
+  line-height: 1.6;
+}
+
+.portal-icon {
+  font-size: 42px;
+}
+
+.portal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* ===== Portal Card Improvements ===== */
+
+.portal-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(16, 61, 89, 0.12);
+}
+
+/* ===== Portal Icon Improvements ===== */
+
+.portal-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f6f8;
+  border-radius: 18px;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+/* ===== Button Hover Improvements ===== */
+
+.button-link {
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.button-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(8, 127, 155, 0.15);
+}
+
+/* ===== Keyboard Accessibility ===== */
+
+.button-link:focus-visible {
+  outline: 3px solid #0d9bb2;
+  outline-offset: 4px;
+}
+
+/* ===== Mobile Optimization ===== */
+
+@media (max-width: 520px) {
+  .portal-card {
+    padding: 24px;
+  }
+
+  .portal-card h3 {
+    font-size: 1.25rem;
+  }
+}
